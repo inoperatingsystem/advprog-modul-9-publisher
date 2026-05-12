@@ -21,3 +21,10 @@ It means both programs are using the **same RabbitMQ server endpoint**. So the p
 
 ### Subscriber Terminal
 ![Subscriber Terminal](images/screenshot_terminal_subscriber.png)
+
+### Publisher Ran Repeatedly (Twice)
+![Ran Twice](images/screenshot_terminal_subscriber.png)
+
+## How the spike got to do with running the publisher?
+The spiker happends because the publisher sends messages in a short burst, not continuously.
+In this progran `publish_event` is called multiple times back-to-back, so RabbitMQ receives several messages almost at once. On the Overview graph, that appears as a sharp increase (spike) in message rate. After the publisher finishes, traffic drops again, so the graph goes back down.
